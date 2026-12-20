@@ -1,0 +1,9 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{scroll-behavior:auto}body{margin:0;font-family:Vazirmatn,Nunito,sans-serif;color:#fff;background:#0b1d3a}
+.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.28);border-radius:28px}
+.inp{width:100%;padding:.7rem 1rem;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;outline:none}
+.inp:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f7b32b;outline-offset:2px}
+.inp option{color:#000}.btn{padding:.7rem 1.5rem;border-radius:999px;font-weight:800;background:linear-gradient(90deg,#9b5de5,#f15bb5);color:#fff}
+@keyframes bottle{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}100%{transform:translateY(0) rotate(-8deg)}}
+.bottle{display:inline-block;animation:bottle 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.bottle{animation:none}}
