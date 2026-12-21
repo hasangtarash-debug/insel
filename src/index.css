@@ -1,9 +1,21 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-html{scroll-behavior:auto}body{margin:0;font-family:Vazirmatn,Nunito,sans-serif;color:#fff;background:#0b1d3a}
-.glass{background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.28);border-radius:28px}
-.inp{width:100%;padding:.7rem 1rem;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;outline:none}
+body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#0b1a3a;background:#0b1a3a}
+.latin{font-family:Sora,Cairo,sans-serif}
+.glass{background:rgba(255,255,255,.18);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.5);border-radius:20px}
+.inp{width:100%;padding:.7rem 1rem;border-radius:12px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:inherit;outline:none}
+.inp option{color:#000}
 .inp:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f7b32b;outline-offset:2px}
-.inp option{color:#000}.btn{padding:.7rem 1.5rem;border-radius:999px;font-weight:800;background:linear-gradient(90deg,#9b5de5,#f15bb5);color:#fff}
-@keyframes bottle{0%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}100%{transform:translateY(0) rotate(-8deg)}}
+.btn{display:inline-block;padding:.65rem 1.4rem;border-radius:10px;font-weight:800;background:#f27ba8;color:#fff;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.65);color:#0b1a3a;border:1px solid #fff}
+/* ورود نرم کارت‌ها */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+/* حرکت موجودات */
+@keyframes swim{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+@keyframes swimr{from{transform:translateX(120vw) scaleX(-1)}to{transform:translateX(-20vw) scaleX(-1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes bottle{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}}
+.swim{animation:swim var(--d,26s) linear infinite}.swimr{animation:swimr var(--d,30s) linear infinite}
+.bob{animation:bob var(--d,5s) ease-in-out infinite}.glow{animation:pulse 3s ease-in-out infinite;filter:drop-shadow(0 0 12px #9ff)}
 .bottle{display:inline-block;animation:bottle 2.4s ease-in-out infinite}
-@media (prefers-reduced-motion:reduce){.bottle{animation:none}}
+@media (prefers-reduced-motion:reduce){.swim,.swimr,.bob,.glow,.bottle{animation:none}.rv{opacity:1;transform:none;transition:none}}
