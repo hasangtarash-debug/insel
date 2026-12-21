@@ -13,3 +13,17 @@ export function Creature({ kind, color = '#f27ba8', className = '', style }: { k
   if (kind === 'octo') return <svg {...p} viewBox="0 0 80 90" width="110"><circle cx="40" cy="30" r="24" fill="#9b5de5"/><circle cx="31" cy="30" r="5" fill="#fff"/><circle cx="49" cy="30" r="5" fill="#fff"/><circle cx="32" cy="31" r="2.3" fill="#0b1a3a"/><circle cx="50" cy="31" r="2.3" fill="#0b1a3a"/><path d="M18 48q-8 20 2 34M30 52q-4 18 4 32M50 52q4 18-4 32M62 48q8 20-2 34" stroke="#f27ba8" strokeWidth="8" fill="none" strokeLinecap="round"/></svg>
   return <svg {...p} viewBox="0 0 80 90" width="90"><path d="M40 90V40M40 60L20 40M40 50L62 28M20 40V20M62 28V8" stroke={color} strokeWidth="8" fill="none" strokeLinecap="round"/></svg>
 }
+
+// غواص: هرچه سطح عمیق‌تر، تجهیزات بیشتر (۰ ماسک، ۱ کپسول، ۲ چراغ، ۳ جت‌پک، ۴ کلاه کامل)
+export function Diver({ n, text, name, className = '' }: { n: number; text: string; name: string; className?: string }) {
+  return <div tabIndex={0} className={`group absolute z-10 outline-none ${className}`}>
+    <svg viewBox="0 0 70 100" width="80" className="bob" style={{ ['--d' as any]: `${5 + n}s` }} aria-label={`غواص ${name}`}>
+      <rect x="22" y="38" width="26" height="34" rx="10" fill="#f27ba8"/>
+      <circle cx="35" cy="26" r={n >= 4 ? 17 : 13} fill={n >= 4 ? '#bfe9ff' : '#ffd9b3'} stroke="#0b1a3a" strokeWidth="2"/>
+      <rect x="26" y="22" width="18" height="9" rx="4" fill="#0b1a3a" opacity=".85"/>
+      {n >= 1 && <rect x="48" y="40" width="9" height="26" rx="4" fill="#E9B949"/>}
+      {n >= 2 && <circle cx="35" cy="48" r="4" fill="#fff6a8" className="glow"/>}
+      {n >= 3 && <><rect x="12" y="42" width="8" height="22" rx="3" fill="#9b5de5"/><path d="M14 66l-3 10M18 66l3 10" stroke="#ff9ad5" strokeWidth="2.5"/></>}
+      <path d="M26 72l-6 24M44 72l6 24" stroke="#0b1a3a" strokeWidth="6" strokeLinecap="round"/></svg>
+    <span role="tooltip" className="pointer-events-none absolute bottom-full mb-2 w-52 -translate-x-1/4 rounded-xl bg-white p-3 text-xs text-[#0b1a3a] opacity-0 shadow transition group-hover:opacity-100 group-focus:opacity-100">«{text}»<br /><b>{name}</b></span></div>
+}

@@ -19,3 +19,12 @@ body{margin:0;font-family:Cairo,Tahoma,sans-serif;color:#0b1a3a;background:#0b1a
 .bob{animation:bob var(--d,5s) ease-in-out infinite}.glow{animation:pulse 3s ease-in-out infinite;filter:drop-shadow(0 0 12px #9ff)}
 .bottle{display:inline-block;animation:bottle 2.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.swim,.swimr,.bob,.glow,.bottle{animation:none}.rv{opacity:1;transform:none;transition:none}}
+:root{--bg:#0b1a3a;--fg:#fff}
+[data-theme=light]{--bg:#f4f9fc;--fg:#0b1a3a}
+[data-theme=light] .sec .glass{background:#fff;border-color:#cfe3ee}
+[data-theme=light] .sec .inp{background:#f0f6fa;border-color:#bcd3e0}
+.ring-c{transition:transform .2s}[data-big='1'] .ring-c{transform:scale(1.8)}
+.cta{position:relative;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;font-size:22px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.cta::after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:.6;animation:ping 2s infinite}
+@keyframes ping{to{transform:scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cta::after{animation:none}}
